@@ -57,7 +57,6 @@ const toggleFaq = (index) => {
         <a href="#proceso" @click="menuOpen = false">Proceso</a>
         <a href="#contacto" @click="menuOpen = false">Contacto</a>
       </div>
-      <a class="button button-small nav-cta" href="#contacto" @click="menuOpen = false">Hablemos <span>↗</span></a>
       <button class="menu-toggle" type="button" :aria-expanded="menuOpen" aria-label="Abrir menú" @click="menuOpen = !menuOpen">
         <span></span><span></span><span></span>
       </button>
