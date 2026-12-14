@@ -3,6 +3,7 @@ import { ref } from 'vue'
 
 const logo = import.meta.env.BASE_URL + 'mtech-logo.jpeg'
 const nfcImage = import.meta.env.BASE_URL + 'nfc-tarjeta.webp'
+const pitchVideo = ''
 
 const services = [
   { icon: '✦', title: 'Marketing para empresas', text: 'Ayudamos a que tu empresa se muestre mejor, llegue a más personas y convierta oportunidades en clientes.' },
@@ -154,6 +155,26 @@ const toggleFaq = (index) => {
           <a class="social-card instagram" href="https://www.instagram.com/mtech.tecnologia7/" target="_blank" rel="noreferrer"><span class="social-icon">◎</span><span><strong>Instagram</strong><small>Ideas, proyectos y novedades</small></span><span class="arrow">↗</span></a>
           <a class="social-card whatsapp" href="https://wa.me/qr/STGHCCA32YBOK1?s=p" target="_blank" rel="noreferrer"><span class="social-icon">◔</span><span><strong>WhatsApp</strong><small>Hablemos directamente</small></span><span class="arrow">↗</span></a>
           <a class="social-card facebook" href="https://facebook.com/" target="_blank" rel="noreferrer"><span class="social-icon">f</span><span><strong>Facebook</strong><small>Noticias y contenido</small></span><span class="arrow">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="pitch-section" aria-labelledby="pitch-title">
+      <div class="container pitch-layout">
+        <div class="pitch-copy">
+          <div class="eyebrow">Conocé al equipo</div>
+          <h2 id="pitch-title">Detrás de cada solución hay personas con ganas de ayudarte.</h2>
+          <p>Muy pronto vas a poder conocer a quienes forman MTech y cómo trabajamos para convertir ideas en proyectos reales.</p>
+          <a class="text-link" href="#contacto">Hablemos sobre tu proyecto ↗</a>
+        </div>
+        <div class="pitch-video">
+          <video v-if="pitchVideo" controls :src="pitchVideo" poster="" aria-label="Video de presentación del equipo"></video>
+          <div v-else class="video-placeholder">
+            <div class="play-badge">▶</div>
+            <strong>Video pitch de MTech</strong>
+            <span>Próximamente</span>
+          </div>
         </div>
       </div>
     </section>
