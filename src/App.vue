@@ -34,6 +34,7 @@ const faqs = [
 ]
 
 const openFaq = ref(null)
+const menuOpen = ref(false)
 const toggleFaq = (index) => {
   openFaq.value = openFaq.value === index ? null : index
 }
@@ -43,13 +44,16 @@ const toggleFaq = (index) => {
   <header>
     <nav class="container">
       <a class="brand" href="#"><span class="brand-mark logo-mark"><img :src="logo" alt="MTech" /></span><span class="brand-name">MTech</span></a>
-      <div class="links">
-        <a href="#servicios">Servicios</a>
-        <a href="#diferenciales">Por qué MTech</a>
-        <a href="#proceso">Proceso</a>
-        <a href="#contacto">Contacto</a>
+      <div class="links" :class="{ open: menuOpen }">
+        <a href="#servicios" @click="menuOpen = false">Servicios</a>
+        <a href="#diferenciales" @click="menuOpen = false">Por qué MTech</a>
+        <a href="#proceso" @click="menuOpen = false">Proceso</a>
+        <a href="#contacto" @click="menuOpen = false">Contacto</a>
       </div>
-      <a class="button button-small" href="#contacto">Hablemos <span>↗</span></a>
+      <a class="button button-small nav-cta" href="#contacto" @click="menuOpen = false">Hablemos <span>↗</span></a>
+      <button class="menu-toggle" type="button" :aria-expanded="menuOpen" aria-label="Abrir menú" @click="menuOpen = !menuOpen">
+        <span></span><span></span><span></span>
+      </button>
     </nav>
   </header>
 
