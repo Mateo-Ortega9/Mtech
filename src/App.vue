@@ -2,6 +2,7 @@
 import { ref } from 'vue'
 
 const logo = import.meta.env.BASE_URL + 'mtech-logo.jpeg'
+const nfcImage = import.meta.env.BASE_URL + 'nfc-tarjeta.webp'
 
 const services = [
   { icon: '✦', title: 'Marketing para empresas', text: 'Ayudamos a que tu empresa se muestre mejor, llegue a más personas y convierta oportunidades en clientes.' },
@@ -128,6 +129,14 @@ const toggleFaq = (index) => {
         <div class="section-heading section-heading-row">
           <div><div class="eyebrow">NFC en acción</div><h2>Una tecnología simple para conectar mejor.</h2></div>
           <p>Convertimos un toque en una experiencia digital rápida, útil y fácil de actualizar.</p>
+        </div>
+        <div class="nfc-feature">
+          <img :src="nfcImage" alt="Tarjeta NFC personalizable para reseñas y valoraciones" />
+          <div>
+            <div class="eyebrow">Tarjetas personalizables</div>
+            <h3>Tarjetas NFC de valoración para cada emprendimiento.</h3>
+            <p>Personalizamos la tarjeta con la identidad de tu negocio para que tus clientes puedan dejar una reseña o valoración con un solo toque.</p>
+          </div>
         </div>
         <div class="nfc-grid">
           <article v-for="use in nfcUses" :key="use.title" class="nfc-card">
