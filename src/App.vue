@@ -26,6 +26,12 @@ const benefits = [
   { icon: '♡', title: 'Acompañamiento real', text: 'Estamos presentes después de entregar el proyecto para ayudarte a avanzar.' }
 ]
 
+const nfcUses = [
+  { icon: '◉', title: 'Tarjeta digital', text: 'Compartí tus datos de contacto, redes y formas de encontrarte con un solo toque.' },
+  { icon: '▤', title: 'Menú o catálogo', text: 'Llevá a tus clientes directamente a tu menú, catálogo o página de productos.' },
+  { icon: '↗', title: 'Promociones', text: 'Conectá una etiqueta NFC con campañas, formularios, reservas o promociones especiales.' }
+]
+
 const faqs = [
   { question: '¿Trabajan con emprendimientos y empresas?', answer: 'Sí. Adaptamos cada propuesta al tamaño, objetivo y momento de cada proyecto.' },
   { question: '¿Puedo contratar solo un servicio?', answer: 'Sí. Podés contratar marketing, una página, una app, tecnología NFC o soporte por separado.' },
@@ -116,6 +122,23 @@ const toggleFaq = (index) => {
       </div>
     </section>
 
+
+    <section class="nfc-section">
+      <div class="container">
+        <div class="section-heading section-heading-row">
+          <div><div class="eyebrow">NFC en acción</div><h2>Una tecnología simple para conectar mejor.</h2></div>
+          <p>Convertimos un toque en una experiencia digital rápida, útil y fácil de actualizar.</p>
+        </div>
+        <div class="nfc-grid">
+          <article v-for="use in nfcUses" :key="use.title" class="nfc-card">
+            <div class="nfc-number">{{ use.icon }}</div>
+            <h3>{{ use.title }}</h3>
+            <p>{{ use.text }}</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section class="social-section" aria-labelledby="social-title">
       <div class="container">
         <div class="section-heading"><div class="eyebrow">Estamos en contacto</div><h2 id="social-title">Seguinos y escribinos por donde prefieras.</h2><p>Conocé nuestras novedades, consultanos por WhatsApp o encontranos en redes sociales.</p></div>
@@ -145,6 +168,8 @@ const toggleFaq = (index) => {
       </div>
     </section>
   </main>
+
+  <a class="floating-whatsapp" href="https://wa.me/qr/STGHCCA32YBOK1?s=p" target="_blank" rel="noreferrer" aria-label="Escribinos por WhatsApp"><span>◔</span><b>¿Hablamos?</b></a>
 
   <footer><div class="container footer-inner"><a class="brand" href="#"><span class="brand-mark logo-mark"><img :src="logo" alt="MTech" /></span><span class="brand-name">MTech</span></a><span>Marketing y tecnología para empresas.</span><span>© 2026 MTech</span></div></footer>
 </template>
