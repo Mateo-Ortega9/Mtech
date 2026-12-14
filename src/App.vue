@@ -173,7 +173,7 @@ const toggleFaq = (index) => {
 
     <section id="contacto">
       <div class="container">
-        <div class="cta"><div><div class="eyebrow">Empecemos</div><h2>¿Querés llevar tu empresa al próximo nivel?</h2><p>Contanos qué tenés en mente y pensemos juntos el próximo paso.</p><a class="email-link" href="mailto:mtech.tecnologiadigital@gmail.com">mtech.tecnologiadigital@gmail.com</a></div><a class="button" href="https://wa.me/qr/STGHCCA32YBOK1?s=p" target="_blank" rel="noreferrer">Escribinos <span>↗</span></a></div>
+        <div class="cta"><div><div class="eyebrow">Empecemos</div><h2>¿Querés llevar tu empresa al próximo nivel?</h2><p>Contanos qué tenés en mente y pensemos juntos el próximo paso.</p><a class="email-link" href="mailto:mtech.tecnologiadigital@gmail.com">mtech.tecnologiadigital@gmail.com</a></div><a class="button" href="https://mail.google.com/mail/?view=cm&fs=1&to=mtech.tecnologiadigital@gmail.com" target="_blank" rel="noreferrer">Enviar email <span>↗</span></a></div>
       </div>
     </section>
   </main>
