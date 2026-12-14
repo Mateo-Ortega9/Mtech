@@ -1,4 +1,6 @@
 <script setup>
+import { ref } from 'vue'
+
 const services = [
   { icon: '✦', title: 'Marketing para empresas', text: 'Ayudamos a que tu empresa se muestre mejor, llegue a más personas y convierta oportunidades en clientes.' },
   { icon: '⌘', title: 'Páginas web', text: 'Diseñamos páginas modernas, rápidas y adaptadas a celulares para presentar tu negocio de forma profesional.' },
@@ -11,113 +13,132 @@ const services = [
 ]
 
 const steps = [
-  { number: '01 / ENTENDER', title: 'Escuchamos el desafío', text: 'Entendemos tu empresa, tus objetivos y qué servicio puede ayudarte más.' },
-  { number: '02 / CONSTRUIR', title: 'Diseñamos la solución', text: 'Creamos tu estrategia, página, app o solución NFC con una propuesta clara.' },
-  { number: '03 / IMPULSAR', title: 'Te acompañamos', text: 'Te damos soporte y mantenimiento para que todo siga funcionando.' }
+  { number: '01', title: 'Escuchamos el desafío', text: 'Entendemos tu empresa, tus objetivos y qué servicio puede ayudarte más.' },
+  { number: '02', title: 'Diseñamos la solución', text: 'Creamos tu estrategia, página, app o solución NFC con una propuesta clara.' },
+  { number: '03', title: 'Te acompañamos', text: 'Te damos soporte y mantenimiento para que todo siga funcionando.' }
 ]
+
+const benefits = [
+  { icon: '◈', title: 'Una mirada integral', text: 'Marketing, diseño y tecnología coordinados en un mismo equipo.' },
+  { icon: '↗', title: 'Soluciones que crecen', text: 'Construimos pensando en lo que tu empresa necesita hoy y mañana.' },
+  { icon: '♡', title: 'Acompañamiento real', text: 'Estamos presentes después de entregar el proyecto para ayudarte a avanzar.' }
+]
+
+const faqs = [
+  { question: '¿Trabajan con emprendimientos y empresas?', answer: 'Sí. Adaptamos cada propuesta al tamaño, objetivo y momento de cada proyecto.' },
+  { question: '¿Puedo contratar solo un servicio?', answer: 'Sí. Podés contratar marketing, una página, una app, tecnología NFC o soporte por separado.' },
+  { question: '¿También brindan mantenimiento?', answer: 'Sí. Ofrecemos soporte y mantenimiento para páginas, aplicaciones y soluciones NFC.' },
+  { question: '¿Cómo empiezo?', answer: 'Escribinos contándonos qué necesitás y coordinamos una primera conversación.' }
+]
+
+const openFaq = ref(null)
+const toggleFaq = (index) => {
+  openFaq.value = openFaq.value === index ? null : index
+}
 </script>
 
 <template>
   <header>
     <nav class="container">
-      <a class="brand" href="#"><span class="brand-mark">M</span> MTech</a>
+      <a class="brand" href="#"><span class="brand-mark">M</span><span>MTech</span></a>
       <div class="links">
         <a href="#servicios">Servicios</a>
-        <a href="#proceso">Cómo trabajamos</a>
+        <a href="#diferenciales">Por qué MTech</a>
+        <a href="#proceso">Proceso</a>
         <a href="#contacto">Contacto</a>
       </div>
-      <a class="button" href="#contacto">Hablemos</a>
+      <a class="button button-small" href="#contacto">Hablemos <span>↗</span></a>
     </nav>
   </header>
 
   <main>
     <section class="container hero">
-      <div>
-        <div class="eyebrow">Marketing y tecnología</div>
-        <h1>Convertimos ideas en <span>soluciones reales.</span></h1>
-        <p>En MTech impulsamos empresas con marketing, páginas web, aplicaciones y tecnología NFC, además de soporte para que todo siga funcionando.</p>
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> Marketing y tecnología</div>
+        <h1>Tu empresa, <span>mejor conectada.</span></h1>
+        <p class="hero-lead">Creamos estrategias, experiencias digitales y herramientas tecnológicas para que tu negocio se vea profesional y avance con claridad.</p>
         <div class="actions">
-          <a class="button" href="#servicios">Conocé lo que hacemos</a>
-          <a class="button secondary" href="#contacto">Contanos tu idea →</a>
+          <a class="button" href="#servicios">Conocé nuestros servicios <span>↓</span></a>
+          <a class="button secondary" href="#contacto">Contanos tu idea</a>
         </div>
+        <div class="hero-note"><span>✓</span> Ideas claras · tecnología útil · acompañamiento cercano</div>
       </div>
       <div class="hero-card" aria-label="Presentación de MTech">
+        <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+        <div class="hero-card-label">MTECH / DIGITAL PARTNER</div>
         <div class="terminal">
-          <div class="dim">// mtech / solution.build()</div><br>
-          <div><span class="accent">const</span> idea = <span class="lime">"tu próximo proyecto"</span>;</div>
+          <div class="dim">// tu próximo proyecto</div><br>
+          <div><span class="accent">const</span> idea = <span class="lime">"hacerlo posible"</span>;</div>
           <div><span class="accent">const</span> result = MTech.create(idea);</div><br>
           <div class="dim">→ marketing que conecta</div>
           <div class="dim">→ tecnología que funciona</div>
           <div class="dim">→ soporte que acompaña</div><br>
-          <div><span class="lime">✓ proyecto listo para crecer</span></div>
+          <div><span class="lime">✓ listo para crecer</span></div>
         </div>
       </div>
     </section>
 
     <section id="servicios">
       <div class="container">
-        <div class="section-heading">
-          <div class="eyebrow">Lo que ofrecemos</div>
-          <h2>Marketing y tecnología para hacer crecer tu empresa.</h2>
-          <p>Te ayudamos a comunicar mejor tu marca, digitalizar tu negocio y mantener tus herramientas funcionando.</p>
+        <div class="section-heading section-heading-row">
+          <div><div class="eyebrow">Lo que ofrecemos</div><h2>Todo lo que tu empresa necesita para avanzar.</h2></div>
+          <p>Unimos creatividad, estrategia y tecnología en soluciones claras para cada etapa de tu proyecto.</p>
         </div>
         <div class="grid">
           <article v-for="service in services" :key="service.title" class="card">
-            <div class="icon">{{ service.icon }}</div>
-            <h3>{{ service.title }}</h3>
-            <p>{{ service.text }}</p>
+            <div class="icon">{{ service.icon }}</div><h3>{{ service.title }}</h3><p>{{ service.text }}</p><span class="card-arrow">↗</span>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="diferenciales" class="soft-section">
+      <div class="container">
+        <div class="section-heading"><div class="eyebrow">Por qué MTech</div><h2>Un equipo para pensar, crear y acompañar.</h2></div>
+        <div class="benefit-grid">
+          <article v-for="benefit in benefits" :key="benefit.title" class="benefit"><div class="benefit-icon">{{ benefit.icon }}</div><div><h3>{{ benefit.title }}</h3><p>{{ benefit.text }}</p></div></article>
         </div>
       </div>
     </section>
 
     <section id="proceso">
       <div class="container">
-        <div class="section-heading">
-          <div class="eyebrow">Nuestro proceso</div>
-          <h2>Te acompañamos antes, durante y después.</h2>
-        </div>
+        <div class="section-heading"><div class="eyebrow">Nuestro proceso</div><h2>De la primera charla a una solución que funciona.</h2></div>
         <div class="steps">
-          <article v-for="step in steps" :key="step.number" class="step">
-            <strong>{{ step.number }}</strong>
-            <h3>{{ step.title }}</h3>
-            <p>{{ step.text }}</p>
-          </article>
+          <article v-for="step in steps" :key="step.number" class="step"><strong>{{ step.number }}</strong><h3>{{ step.title }}</h3><p>{{ step.text }}</p></article>
         </div>
       </div>
     </section>
 
-
     <section class="social-section" aria-labelledby="social-title">
       <div class="container">
-        <div class="section-heading">
-          <div class="eyebrow">Estamos en contacto</div>
-          <h2 id="social-title">Seguinos y escribinos por donde prefieras.</h2>
-          <p>Conocé nuestras novedades, consultanos por WhatsApp o encontranos en redes sociales.</p>
-        </div>
+        <div class="section-heading"><div class="eyebrow">Estamos en contacto</div><h2 id="social-title">Seguinos y escribinos por donde prefieras.</h2><p>Conocé nuestras novedades, consultanos por WhatsApp o encontranos en redes sociales.</p></div>
         <div class="social-grid">
-          <a class="social-card instagram" href="https://instagram.com/" target="_blank" rel="noreferrer">
-            <span class="social-icon">◎</span><span><strong>Instagram</strong><small>Ideas, proyectos y novedades</small></span><span class="arrow">↗</span>
-          </a>
-          <a class="social-card whatsapp" href="https://wa.me/" target="_blank" rel="noreferrer">
-            <span class="social-icon">◔</span><span><strong>WhatsApp</strong><small>Hablemos directamente</small></span><span class="arrow">↗</span>
-          </a>
-          <a class="social-card facebook" href="https://facebook.com/" target="_blank" rel="noreferrer">
-            <span class="social-icon">f</span><span><strong>Facebook</strong><small>Noticias y contenido</small></span><span class="arrow">↗</span>
-          </a>
+          <a class="social-card instagram" href="https://instagram.com/" target="_blank" rel="noreferrer"><span class="social-icon">◎</span><span><strong>Instagram</strong><small>Ideas, proyectos y novedades</small></span><span class="arrow">↗</span></a>
+          <a class="social-card whatsapp" href="https://wa.me/" target="_blank" rel="noreferrer"><span class="social-icon">◔</span><span><strong>WhatsApp</strong><small>Hablemos directamente</small></span><span class="arrow">↗</span></a>
+          <a class="social-card facebook" href="https://facebook.com/" target="_blank" rel="noreferrer"><span class="social-icon">f</span><span><strong>Facebook</strong><small>Noticias y contenido</small></span><span class="arrow">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq-section">
+      <div class="container faq-layout">
+        <div class="section-heading"><div class="eyebrow">Preguntas frecuentes</div><h2>¿Tenés alguna duda?</h2><p>Estas son algunas respuestas rápidas. Si no encontrás lo que buscás, escribinos.</p><a class="text-link" href="#contacto">Hacer otra consulta ↗</a></div>
+        <div class="faq-list">
+          <article v-for="(faq, index) in faqs" :key="faq.question" class="faq-item" :class="{ open: openFaq === index }">
+            <button class="faq-question" @click="toggleFaq(index)"><span>{{ faq.question }}</span><span class="faq-plus">{{ openFaq === index ? '−' : '+' }}</span></button>
+            <p v-if="openFaq === index" class="faq-answer">{{ faq.answer }}</p>
+          </article>
         </div>
       </div>
     </section>
 
     <section id="contacto">
       <div class="container">
-        <div class="cta">
-          <h2>¿Querés llevar tu empresa al próximo nivel? Hablemos.</h2>
-          <a class="button" href="mailto:hola@mtech.com">Escribinos →</a>
-        </div>
+        <div class="cta"><div><div class="eyebrow">Empecemos</div><h2>¿Querés llevar tu empresa al próximo nivel?</h2><p>Contanos qué tenés en mente y pensemos juntos el próximo paso.</p></div><a class="button" href="mailto:hola@mtech.com">Escribinos <span>↗</span></a></div>
       </div>
     </section>
   </main>
 
-  <footer><div class="container">© 2026 MTech. Marketing y tecnología para empresas.</div></footer>
+  <footer><div class="container footer-inner"><a class="brand" href="#"><span class="brand-mark">M</span><span>MTech</span></a><span>Marketing y tecnología para empresas.</span><span>© 2026 MTech</span></div></footer>
 </template>
