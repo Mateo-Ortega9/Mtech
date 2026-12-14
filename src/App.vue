@@ -40,7 +40,7 @@ const toggleFaq = (index) => {
 <template>
   <header>
     <nav class="container">
-      <a class="brand" href="#"><span class="brand-mark">M</span><span>MTech</span></a>
+      <a class="brand" href="#"><span class="brand-mark logo-mark"><img src="/Mtech/mtech-logo.jpeg" alt="MTech" /></span><span>MTech</span></a>
       <div class="links">
         <a href="#servicios">Servicios</a>
         <a href="#diferenciales">Por qué MTech</a>
@@ -140,5 +140,5 @@ const toggleFaq = (index) => {
     </section>
   </main>
 
-  <footer><div class="container footer-inner"><a class="brand" href="#"><span class="brand-mark">M</span><span>MTech</span></a><span>Marketing y tecnología para empresas.</span><span>© 2026 MTech</span></div></footer>
+  <footer><div class="container footer-inner"><a class="brand" href="#"><span class="brand-mark logo-mark"><img src="/Mtech/mtech-logo.jpeg" alt="MTech" /></span><span>MTech</span></a><span>Marketing y tecnología para empresas.</span><span>© 2026 MTech</span></div></footer>
 </template>
