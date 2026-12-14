@@ -1,6 +1,8 @@
 <script setup>
 import { ref } from 'vue'
 
+const logo = import.meta.env.BASE_URL + 'mtech-logo.jpeg'
+
 const services = [
   { icon: '✦', title: 'Marketing para empresas', text: 'Ayudamos a que tu empresa se muestre mejor, llegue a más personas y convierta oportunidades en clientes.' },
   { icon: '⌘', title: 'Páginas web', text: 'Diseñamos páginas modernas, rápidas y adaptadas a celulares para presentar tu negocio de forma profesional.' },
@@ -40,7 +42,7 @@ const toggleFaq = (index) => {
 <template>
   <header>
     <nav class="container">
-      <a class="brand" href="#"><span class="brand-mark logo-mark"><img src="/Mtech/mtech-logo.jpeg" alt="MTech" /></span><span>MTech</span></a>
+      <a class="brand" href="#"><span class="brand-mark logo-mark"><img :src="logo" alt="MTech" /></span><span>MTech</span></a>
       <div class="links">
         <a href="#servicios">Servicios</a>
         <a href="#diferenciales">Por qué MTech</a>
@@ -140,5 +142,5 @@ const toggleFaq = (index) => {
     </section>
   </main>
 
-  <footer><div class="container footer-inner"><a class="brand" href="#"><span class="brand-mark logo-mark"><img src="/Mtech/mtech-logo.jpeg" alt="MTech" /></span><span>MTech</span></a><span>Marketing y tecnología para empresas.</span><span>© 2026 MTech</span></div></footer>
+  <footer><div class="container footer-inner"><a class="brand" href="#"><span class="brand-mark logo-mark"><img :src="logo" alt="MTech" /></span><span>MTech</span></a><span>Marketing y tecnología para empresas.</span><span>© 2026 MTech</span></div></footer>
 </template>
