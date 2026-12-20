@@ -4,6 +4,7 @@ import { ref } from 'vue'
 const logo = import.meta.env.BASE_URL + 'mtech-logo.jpeg'
 const nfcImage = import.meta.env.BASE_URL + 'nfc-tarjeta.webp'
 const pitchVideo = ''
+const whatsappUrl = 'https://wa.me/qr/STGHCCA32YBOK1?s=p'
 
 const services = [
   { icon: '✦', title: 'Marketing para empresas', text: 'Ayudamos a que tu empresa se muestre mejor, llegue a más personas y convierta oportunidades en clientes.' },
@@ -153,7 +154,7 @@ const toggleFaq = (index) => {
         <div class="section-heading"><div class="eyebrow">Estamos en contacto</div><h2 id="social-title">Seguinos y escribinos por donde prefieras.</h2><p>Conocé nuestras novedades, consultanos por WhatsApp o encontranos en redes sociales.</p></div>
         <div class="social-grid">
           <a class="social-card instagram" href="https://www.instagram.com/mtech.tecnologia7/" target="_blank" rel="noreferrer"><span class="social-icon">◎</span><span><strong>Instagram</strong><small>Ideas, proyectos y novedades</small></span><span class="arrow">↗</span></a>
-          <a class="social-card whatsapp" href="https://wa.me/qr/STGHCCA32YBOK1?s=p" target="_blank" rel="noreferrer"><span class="social-icon">◔</span><span><strong>WhatsApp</strong><small>Hablemos directamente</small></span><span class="arrow">↗</span></a>
+          <a class="social-card whatsapp" :href="whatsappUrl" target="_blank" rel="noreferrer"><span class="social-icon">◔</span><span><strong>WhatsApp</strong><small>Hablemos directamente</small></span><span class="arrow">↗</span></a>
           <a class="social-card facebook" href="https://facebook.com/" target="_blank" rel="noreferrer"><span class="social-icon">f</span><span><strong>Facebook</strong><small>Noticias y contenido</small></span><span class="arrow">↗</span></a>
         </div>
       </div>
@@ -198,7 +199,7 @@ const toggleFaq = (index) => {
     </section>
   </main>
 
-  <a class="floating-whatsapp" href="https://wa.me/qr/STGHCCA32YBOK1?s=p" target="_blank" rel="noreferrer" aria-label="Escribinos por WhatsApp"><span>◔</span><b>¿Hablamos?</b></a>
+  <a class="floating-whatsapp" :href="whatsappUrl" target="_blank" rel="noreferrer" aria-label="Escribinos por WhatsApp"><span>◔</span><b>¿Hablamos?</b></a>
 
   <footer><div class="container footer-inner"><a class="brand" href="#"><span class="brand-mark logo-mark"><img :src="logo" alt="MTech" /></span><span class="brand-name">MTech</span></a><span>Marketing y tecnología para empresas.</span><span>© 2026 MTech</span></div></footer>
 </template>
